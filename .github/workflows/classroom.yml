@@ -1,0 +1,272 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: test:01-1-variables-string
+      id: test-01-1-variables-string
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:01-1-variables-string
+        setup-command: npm install
+        command: npm run test:01-1-variables-string
+        timeout: 10
+    - name: test:01-2-variables-number
+      id: test-01-2-variables-number
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:01-2-variables-number
+        setup-command: npm install
+        command: npm run test:01-2-variables-number
+        timeout: 10
+    - name: test:01-3-variables-boolean
+      id: test-01-3-variables-boolean
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:01-3-variables-boolean
+        setup-command: npm install
+        command: npm run test:01-3-variables-boolean
+        timeout: 10
+    - name: test:01-4-variables-general
+      id: test-01-4-variables-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:01-4-variables-general
+        setup-command: npm install
+        command: npm run test:01-4-variables-general
+        timeout: 10
+    - name: test:02-1-tableaux-array
+      id: test-02-1-tableaux-array
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:02-1-tableaux-array
+        setup-command: npm install
+        command: npm run test:02-1-tableaux-array
+        timeout: 10
+    - name: test:02-2-tableaux-tuple
+      id: test-02-2-tableaux-tuple
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:02-2-tableaux-tuple
+        setup-command: npm install
+        command: npm run test:02-2-tableaux-tuple
+        timeout: 10
+    - name: test:02-3-tableaux-general
+      id: test-02-3-tableaux-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:02-3-tableaux-general
+        setup-command: npm install
+        command: npm run test:02-3-tableaux-general
+        timeout: 10
+    - name: test:03-1-enums-definition
+      id: test-03-1-enums-definition
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:03-1-enums-definition
+        setup-command: npm install
+        command: npm run test:03-1-enums-definition
+        timeout: 10
+    - name: test:03-2-enums-variable
+      id: test-03-2-enums-variable
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:03-2-enums-variable
+        setup-command: npm install
+        command: npm run test:03-2-enums-variable
+        timeout: 10
+    - name: test:03-3-enums-general
+      id: test-03-3-enums-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:03-3-enums-general
+        setup-command: npm install
+        command: npm run test:03-3-enums-general
+        timeout: 10
+    - name: test:04-1-interface-definition
+      id: test-04-1-interface-definition
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:04-1-interface-definition
+        setup-command: npm install
+        command: npm run test:04-1-interface-definition
+        timeout: 10
+    - name: test:04-2-interface-object
+      id: test-04-2-interface-object
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:04-2-interface-object
+        setup-command: npm install
+        command: npm run test:04-2-interface-object
+        timeout: 10
+    - name: test:04-3-interface-general
+      id: test-04-3-interface-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:04-3-interface-general
+        setup-command: npm install
+        command: npm run test:04-3-interface-general
+        timeout: 10
+    - name: test:05-1-interface-utilisateur
+      id: test-05-1-interface-utilisateur
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:05-1-interface-utilisateur
+        setup-command: npm install
+        command: npm run test:05-1-interface-utilisateur
+        timeout: 10
+    - name: test:05-2-interface-objet
+      id: test-05-2-interface-objet
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:05-2-interface-objet
+        setup-command: npm install
+        command: npm run test:05-2-interface-objet
+        timeout: 10
+    - name: test:05-3-interface-general
+      id: test-05-3-interface-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:05-3-interface-general
+        setup-command: npm install
+        command: npm run test:05-3-interface-general
+        timeout: 10
+    - name: test:06-1-unions-definition
+      id: test-06-1-unions-definition
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:06-1-unions-definition
+        setup-command: npm install
+        command: npm run test:06-1-unions-definition
+        timeout: 10
+    - name: test:06-2-unions-usage
+      id: test-06-2-unions-usage
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:06-2-unions-usage
+        setup-command: npm install
+        command: npm run test:06-2-unions-usage
+        timeout: 10
+    - name: test:07-1-fonctions-emprunter
+      id: test-07-1-fonctions-emprunter
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:07-1-fonctions-emprunter
+        setup-command: npm install
+        command: npm run test:07-1-fonctions-emprunter
+        timeout: 10
+    - name: test:07-2-fonctions-retourner
+      id: test-07-2-fonctions-retourner
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:07-2-fonctions-retourner
+        setup-command: npm install
+        command: npm run test:07-2-fonctions-retourner
+        timeout: 10
+    - name: test:07-3-fonctions-general
+      id: test-07-3-fonctions-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:07-3-fonctions-general
+        setup-command: npm install
+        command: npm run test:07-3-fonctions-general
+        timeout: 10
+    - name: test:08-1-types-unknown
+      id: test-08-1-types-unknown
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:08-1-types-unknown
+        setup-command: npm install
+        command: npm run test:08-1-types-unknown
+        timeout: 10
+    - name: test:08-2-types-never
+      id: test-08-2-types-never
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:08-2-types-never
+        setup-command: npm install
+        command: npm run test:08-2-types-never
+        timeout: 10
+    - name: test:08-3-types-general
+      id: test-08-3-types-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:08-3-types-general
+        setup-command: npm install
+        command: npm run test:08-3-types-general
+        timeout: 10
+    - name: test:09-1-classe-definition
+      id: test-09-1-classe-definition
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:09-1-classe-definition
+        setup-command: npm install
+        command: npm run test:09-1-classe-definition
+        timeout: 10
+    - name: test:09-2-classe-methodes
+      id: test-09-2-classe-methodes
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:09-2-classe-methodes
+        setup-command: npm install
+        command: npm run test:09-2-classe-methodes
+        timeout: 10
+    - name: test:09-3-classe-instance
+      id: test-09-3-classe-instance
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:09-3-classe-instance
+        setup-command: npm install
+        command: npm run test:09-3-classe-instance
+        timeout: 10
+    - name: test:09-4-classe-general
+      id: test-09-4-classe-general
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test:09-4-classe-general
+        setup-command: npm install
+        command: npm run test:09-4-classe-general
+        timeout: 10
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-01-1-VARIABLES-STRING_RESULTS: "${{steps.test-01-1-variables-string.outputs.result}}"
+        TEST-01-2-VARIABLES-NUMBER_RESULTS: "${{steps.test-01-2-variables-number.outputs.result}}"
+        TEST-01-3-VARIABLES-BOOLEAN_RESULTS: "${{steps.test-01-3-variables-boolean.outputs.result}}"
+        TEST-01-4-VARIABLES-GENERAL_RESULTS: "${{steps.test-01-4-variables-general.outputs.result}}"
+        TEST-02-1-TABLEAUX-ARRAY_RESULTS: "${{steps.test-02-1-tableaux-array.outputs.result}}"
+        TEST-02-2-TABLEAUX-TUPLE_RESULTS: "${{steps.test-02-2-tableaux-tuple.outputs.result}}"
+        TEST-02-3-TABLEAUX-GENERAL_RESULTS: "${{steps.test-02-3-tableaux-general.outputs.result}}"
+        TEST-03-1-ENUMS-DEFINITION_RESULTS: "${{steps.test-03-1-enums-definition.outputs.result}}"
+        TEST-03-2-ENUMS-VARIABLE_RESULTS: "${{steps.test-03-2-enums-variable.outputs.result}}"
+        TEST-03-3-ENUMS-GENERAL_RESULTS: "${{steps.test-03-3-enums-general.outputs.result}}"
+        TEST-04-1-INTERFACE-DEFINITION_RESULTS: "${{steps.test-04-1-interface-definition.outputs.result}}"
+        TEST-04-2-INTERFACE-OBJECT_RESULTS: "${{steps.test-04-2-interface-object.outputs.result}}"
+        TEST-04-3-INTERFACE-GENERAL_RESULTS: "${{steps.test-04-3-interface-general.outputs.result}}"
+        TEST-05-1-INTERFACE-UTILISATEUR_RESULTS: "${{steps.test-05-1-interface-utilisateur.outputs.result}}"
+        TEST-05-2-INTERFACE-OBJET_RESULTS: "${{steps.test-05-2-interface-objet.outputs.result}}"
+        TEST-05-3-INTERFACE-GENERAL_RESULTS: "${{steps.test-05-3-interface-general.outputs.result}}"
+        TEST-06-1-UNIONS-DEFINITION_RESULTS: "${{steps.test-06-1-unions-definition.outputs.result}}"
+        TEST-06-2-UNIONS-USAGE_RESULTS: "${{steps.test-06-2-unions-usage.outputs.result}}"
+        TEST-07-1-FONCTIONS-EMPRUNTER_RESULTS: "${{steps.test-07-1-fonctions-emprunter.outputs.result}}"
+        TEST-07-2-FONCTIONS-RETOURNER_RESULTS: "${{steps.test-07-2-fonctions-retourner.outputs.result}}"
+        TEST-07-3-FONCTIONS-GENERAL_RESULTS: "${{steps.test-07-3-fonctions-general.outputs.result}}"
+        TEST-08-1-TYPES-UNKNOWN_RESULTS: "${{steps.test-08-1-types-unknown.outputs.result}}"
+        TEST-08-2-TYPES-NEVER_RESULTS: "${{steps.test-08-2-types-never.outputs.result}}"
+        TEST-08-3-TYPES-GENERAL_RESULTS: "${{steps.test-08-3-types-general.outputs.result}}"
+        TEST-09-1-CLASSE-DEFINITION_RESULTS: "${{steps.test-09-1-classe-definition.outputs.result}}"
+        TEST-09-2-CLASSE-METHODES_RESULTS: "${{steps.test-09-2-classe-methodes.outputs.result}}"
+        TEST-09-3-CLASSE-INSTANCE_RESULTS: "${{steps.test-09-3-classe-instance.outputs.result}}"
+        TEST-09-4-CLASSE-GENERAL_RESULTS: "${{steps.test-09-4-classe-general.outputs.result}}"
+      with:
+        runners: test-01-1-variables-string,test-01-2-variables-number,test-01-3-variables-boolean,test-01-4-variables-general,test-02-1-tableaux-array,test-02-2-tableaux-tuple,test-02-3-tableaux-general,test-03-1-enums-definition,test-03-2-enums-variable,test-03-3-enums-general,test-04-1-interface-definition,test-04-2-interface-object,test-04-3-interface-general,test-05-1-interface-utilisateur,test-05-2-interface-objet,test-05-3-interface-general,test-06-1-unions-definition,test-06-2-unions-usage,test-07-1-fonctions-emprunter,test-07-2-fonctions-retourner,test-07-3-fonctions-general,test-08-1-types-unknown,test-08-2-types-never,test-08-3-types-general,test-09-1-classe-definition,test-09-2-classe-methodes,test-09-3-classe-instance,test-09-4-classe-general
